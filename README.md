@@ -49,6 +49,8 @@ Identifies orders where payment was successful but the order remains pending.
 
 **Finding:** Two potentially inconsistent orders were identified.
 
+[Read investigation report](incidents/001-stuck-orders.md)
+
 ### 002 — Payment Status Breakdown
 
 Summarizes transaction counts and monetary values grouped by payment status.
@@ -56,6 +58,8 @@ Summarizes transaction counts and monetary values grouped by payment status.
 **SQL concepts:** GROUP BY, COUNT(), SUM(), ORDER BY.
 
 **Finding:** Payment outcomes were summarized across paid, failed, pending, and refunded transactions.
+
+[Read investigation report](incidents/002-payment-discrepancies.md)
 
 ### 003 — Referential Integrity
 
@@ -65,12 +69,14 @@ Identifies orders referencing nonexistent users.
 
 **Finding:** No orphaned records were present in the original dataset. A controlled test demonstrated how invalid references can be introduced when SQLite foreign-key enforcement is disabled, and how to detect them.
 
+[Read investigation report](incidents/003-data-integrity.md)
+
 ## Project Structure
 
 ```text
 .
 ├── data/
-│   └── northstar.db
+│   └── northstar.db  # Generated locally; excluded from Git
 ├── incidents/
 │   ├── 001-stuck-orders.md
 │   ├── 002-payment-discrepancies.md
@@ -96,6 +102,7 @@ The SQLite database file is excluded from version control. It can be recreated u
 From the project root:
 
 ```bash
+mkdir -p data
 sqlite3 data/northstar.db
 ```
 

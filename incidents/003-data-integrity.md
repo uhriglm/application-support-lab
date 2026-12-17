@@ -30,6 +30,16 @@ However, existing violations may still be present in databases populated before 
 - Run `PRAGMA foreign_key_check` to identify existing violations.
 - Investigate database imports and legacy records if inconsistencies are discovered.
 
+## Validation
+
+A separate temporary database was used to validate the investigation query.
+
+Foreign-key enforcement was disabled for the test connection, allowing an order referencing a nonexistent user to be inserted.
+
+Both the LEFT JOIN investigation query and `PRAGMA foreign_key_check` successfully identified the invalid reference.
+
+The test record was subsequently deleted. The original dataset was not modified.
+
 ## Conclusion
 
 The investigation found no orphaned order records.
